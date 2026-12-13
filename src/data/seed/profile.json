@@ -1,0 +1,7 @@
+{
+  "profiles": [
+    { "id": "u_001", "firstName": "Anna", "lastName": "Kowalska" },
+    { "id": "u_002", "firstName": "Marek", "lastName": "Nowak" },
+    { "id": "u_003", "firstName": "Piotr", "lastName": "Wiśniewski" }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "activeCarId": "car_toyota_chr",
+  "cars": [
+    {
+      "id": "car_toyota_chr",
+      "ownerId": "u_001",
+      "make": "Toyota",
+      "model": "C-HR",
+      "image": "toyota-chr",
+      "odometer": {
+        "km": 48210,
+        "readAt": "2026-12-09"
+      },
+      "inspection": {
+        "lastAt": "2026-01-14",
+        "dueAt": "2027-01-14"
+      },
+      "parts": {
+        "brakePads": {
+          "purchasedAt": "2026-03-12",
+          "odometerAtPurchase": 31900,
+          "intervalKm": 30000
+        },
+        "oil": {
+          "purchasedAt": "2026-02-02",
+          "odometerAtPurchase": 34100,
+          "intervalKm": 15000,
+          "intervalMonths": 12
+        }
+      }
+    },
+    {
+      "id": "car_nissan_qashqai",
+      "ownerId": "u_002",
+      "make": "Nissan",
+      "model": "Qashqai",
+      "image": "nissan-qashqai",
+      "odometer": {
+        "km": 21450,
+        "readAt": "2026-12-01"
+      },
+      "inspection": {
+        "lastAt": "2026-06-20",
+        "dueAt": "2027-06-20"
+      },
+      "parts": {
+        "brakePads": {
+          "purchasedAt": "2025-11-05",
+          "odometerAtPurchase": 9800,
+          "intervalKm": 35000
+        },
+        "oil": {
+          "purchasedAt": "2026-05-10",
+          "odometerAtPurchase": 15200,
+          "intervalKm": 15000,
+          "intervalMonths": 12
+        }
+      }
+    },
+    {
+      "id": "car_cupra_formentor",
+      "ownerId": "u_003",
+      "make": "Cupra",
+      "model": "Formentor",
+      "image": "cupra-formentor",
+      "odometer": {
+        "km": 67300,
+        "readAt": "2026-12-11"
+      },
+      "inspection": {
+        "lastAt": "2025-11-30",
+        "dueAt": "2026-11-30"
+      },
+      "parts": {
+        "brakePads": {
+          "purchasedAt": "2025-08-01",
+          "odometerAtPurchase": 39500,
+          "intervalKm": 30000
+        },
+        "oil": {
+          "purchasedAt": "2026-01-15",
+          "odometerAtPurchase": 55000,
+          "intervalKm": 15000,
+          "intervalMonths": 12
+        }
+      }
+    }
+  ]
+}

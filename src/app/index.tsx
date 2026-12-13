@@ -1,98 +1,99 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+/**
+ * Ekran główny „Twój garaż”: tytuł + powiadomienia, auto użytkownika,
+ * sekcja „Następne wymiany”. Dane z GarageProvider (JSON → repozytorium).
+ * Zmiana auta (przycisk [TEST] w drawerze) zmienia `key`, więc animacje wejścia grają od nowa.
+ */
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Path } from 'react-native-svg';
+
+import { CarHero } from '@/components/garage/car-hero';
+import { useGarage } from '@/components/garage/garage-provider';
+import { MaintenanceCard } from '@/components/garage/maintenance-card';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { PressableScale } from '@/components/ui/pressable-scale';
+import { PressScale } from '@/constants/motion';
+import { Layout, Radius, Space } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export default function HomeScreen() {
+  const c = useTheme();
+  const insets = useSafeAreaInsets();
+  const { car } = useGarage();
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <ScrollView
+      style={styles.scroll}
+      contentContainerStyle={[
+        styles.content,
+        { paddingTop: insets.top + Space.sm, paddingBottom: insets.bottom + Space.x3 },
+      ]}
+      showsVerticalScrollIndicator={false}>
+      <View style={styles.header}>
+        <ThemedText type="title" accessibilityRole="header">
+          Twój garaż
+        </ThemedText>
+        <PressableScale
+          accessibilityRole="button"
+          accessibilityLabel="Powiadomienia"
+          haptic="tap"
+          scaleTo={PressScale.icon}
+          hitSlop={Layout.hitSlop}
+          style={[styles.iconButton, { backgroundColor: c.surface, borderColor: c.border }]}>
+          <BellIcon color={c.text} />
+        </PressableScale>
+      </View>
+
+      {car && (
+        <View key={car.id} style={styles.body}>
+          <CarHero car={car} />
+          <MaintenanceCard car={car} />
+        </View>
+      )}
+    </ScrollView>
   );
 }
 
-export default function HomeScreen() {
+function BellIcon({ color }: { color: string }) {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+    <Svg width={20} height={20} viewBox="0 0 24 24">
+      <Path
+        d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8 M10 20a2 2 0 0 0 4 0"
+        fill="none"
+        stroke={color}
+        strokeWidth={1.8}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  scroll: {
     flex: 1,
-    justifyContent: 'center',
+  },
+  content: {
+    paddingLeft: Layout.drawerInset,
+    paddingRight: Layout.screenPadding,
+    gap: Space.xl,
+  },
+  header: {
     flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
     alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    justifyContent: 'space-between',
+    minHeight: Layout.minTouch,
   },
-  heroSection: {
+  iconButton: {
+    width: Layout.minTouch,
+    height: Layout.minTouch,
+    borderRadius: Radius.md,
+    borderWidth: StyleSheet.hairlineWidth * 2,
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
   },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  body: {
+    gap: Space.xxl,
   },
 });

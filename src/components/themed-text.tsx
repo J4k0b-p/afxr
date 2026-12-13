@@ -1,57 +1,64 @@
-import { Platform, StyleSheet, Text, type TextProps } from 'react-native';
+import { StyleSheet, Text, type TextProps, type TextStyle } from 'react-native';
 
-import { Fonts, ThemeColor } from '@/constants/theme';
+import { type ThemeColor } from '@/constants/theme';
+import { FontFamily, Typography, type TypographyVariant } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 
+/** Warianty szablonu Expo — mapowane na nową skalę, do usunięcia razem z ekranami szablonu. */
+type LegacyVariant = 'default' | 'small' | 'smallBold' | 'subtitle' | 'linkPrimary' | 'code';
+
 export type ThemedTextProps = TextProps & {
-  type?: 'default' | 'title' | 'small' | 'smallBold' | 'subtitle' | 'link' | 'linkPrimary' | 'code';
+  /** Styl ze skali typograficznej (DESIGN.md §4). Domyślnie `body`. */
+  type?: TypographyVariant | LegacyVariant;
+  /** Token koloru. Domyślnie zależny od wariantu (np. `label` → `textTertiary`). */
   themeColor?: ThemeColor;
 };
 
-export function ThemedText({ style, type = 'default', themeColor, ...rest }: ThemedTextProps) {
-  const theme = useTheme();
+const LEGACY: Record<LegacyVariant, TypographyVariant> = {
+  default: 'body',
+  small: 'callout',
+  smallBold: 'subhead',
+  subtitle: 'title',
+  linkPrimary: 'link',
+  code: 'label',
+};
 
-  return <Text style={[{ color: theme[themeColor ?? 'text'] }, styles[type], style]} {...rest} />;
+const DEFAULT_COLOR: Partial<Record<TypographyVariant, ThemeColor>> = {
+  callout: 'textSecondary',
+  caption: 'textSecondary',
+  label: 'textTertiary',
+  link: 'accentText',
+};
+
+export function ThemedText({
+  style,
+  type = 'body',
+  themeColor,
+  maxFontSizeMultiplier,
+  ...rest
+}: ThemedTextProps) {
+  const theme = useTheme();
+  const variant: TypographyVariant = type in LEGACY ? LEGACY[type as LegacyVariant] : (type as TypographyVariant);
+  const color = theme[themeColor ?? DEFAULT_COLOR[variant] ?? 'text'];
+
+  return (
+    <Text
+      maxFontSizeMultiplier={maxFontSizeMultiplier ?? Typography[variant].maxScale}
+      style={[styles[variant], { color }, style]}
+      {...rest}
+    />
+  );
 }
 
-const styles = StyleSheet.create({
-  small: {
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: 500,
-  },
-  smallBold: {
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: 700,
-  },
-  default: {
-    fontSize: 16,
-    lineHeight: 24,
-    fontWeight: 500,
-  },
-  title: {
-    fontSize: 48,
-    fontWeight: 600,
-    lineHeight: 52,
-  },
-  subtitle: {
-    fontSize: 32,
-    lineHeight: 44,
-    fontWeight: 600,
-  },
-  link: {
-    lineHeight: 30,
-    fontSize: 14,
-  },
-  linkPrimary: {
-    lineHeight: 30,
-    fontSize: 14,
-    color: '#3c87f7',
-  },
-  code: {
-    fontFamily: Fonts.mono,
-    fontWeight: Platform.select({ android: 700 }) ?? 500,
-    fontSize: 12,
-  },
-});
+/** Style tworzone raz, z tokenów — bez `maxScale`, który nie jest właściwością stylu. */
+const styles = StyleSheet.create(
+  Object.fromEntries(
+    Object.entries(Typography).map(([key, { maxScale: _maxScale, ...textStyle }]) => [
+      key,
+      textStyle as TextStyle,
+    ]),
+  ) as Record<TypographyVariant, TextStyle>,
+);
+
+/** Do użycia poza `ThemedText` (np. TextInput, etykiety NativeTabs). */
+export { FontFamily };

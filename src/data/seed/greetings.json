@@ -1,0 +1,25 @@
+{
+  "_comment": "Powitania w drawerze. {name} = imię użytkownika. when: any | morning (5–12) | afternoon (12–18) | evening (18–22) | night (22–5). Można podać kilka pór.",
+  "greetings": [
+    { "text": "Dzień dobry, {name}", "when": ["morning", "afternoon"] },
+    { "text": "Miłego poranka, {name}", "when": ["morning"] },
+    { "text": "Udanego popołudnia, {name}", "when": ["afternoon"] },
+    { "text": "Dobry wieczór, {name}", "when": ["evening", "night"] },
+    { "text": "Spokojnego wieczoru, {name}", "when": ["evening"] },
+    { "text": "Nocna trasa, {name}? Jedź ostrożnie", "when": ["night"] },
+    { "text": "Witaj, {name}", "when": ["any"] },
+    { "text": "Cześć, {name}", "when": ["any"] },
+    { "text": "Hej, {name}!", "when": ["any"] },
+    { "text": "Miło Cię widzieć, {name}", "when": ["any"] },
+    { "text": "Witaj z powrotem, {name}", "when": ["any"] },
+    { "text": "Ruszamy, {name}?", "when": ["any"] },
+    { "text": "Szerokiej drogi, {name}", "when": ["any"] },
+    { "text": "Bezpiecznej jazdy, {name}", "when": ["any"] },
+    { "text": "Zielonej fali, {name}!", "when": ["any"] },
+    { "text": "Pełnego baku, {name}", "when": ["any"] },
+    { "text": "Twój garaż czeka, {name}", "when": ["any"] },
+    { "text": "Wszystko pod kontrolą, {name}", "when": ["any"] },
+    { "text": "Dobrze, że jesteś, {name}", "when": ["any"] },
+    { "text": "Dokąd dziś, {name}?", "when": ["any"] }
+  ]
+}
